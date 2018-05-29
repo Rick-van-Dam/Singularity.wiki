@@ -1,3 +1,3 @@
 A module in Singularity is nothing more than a class that implements the `IModule` interface. The intention of this interface is to enable developers to group together related dependencies and make it easier to discover dependencies in a application.
 
-Singularity.Duality uses modules when a scene is entered as it will search for all components that implement `IModule` in the scene. It will then use these components to configure the dependencies.
+`Singularity.Duality` uses modules when a scene is entered as it will search for all components that implement `IModule` in the scene. It will then use these components to configure the dependencies.

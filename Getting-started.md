@@ -11,3 +11,24 @@ You can then request a instance by calling GetInstance:
 var value = container.GetInstance<ITestService10>();
 ```
 
+Not very exciting yet right? Lets say we have a slightly different config:
+```cs
+config.For<ITestService10>().Inject<TestService10>();
+config.For<ITestService11>().Inject<TestService11>();
+```
+The `TestService11` class looks like this:
+```cs
+public class TestService11 : ITestService11
+{
+    public ITestService10 TestService10 { get; }
+    public TestService11(ITestService10 testService10)
+    {
+        TestService10 = testService10;
+    }
+}
+```
+
+When you request a `ITestService11` instance it will automatically inject a `ITestService10` instance:
+```cs
+var value = container.GetInstance<ITestService11>();
+```

@@ -42,3 +42,13 @@ config.For<ITestService11>().Inject((ITestService10 testService10) => new TestSe
 In this case the expression arguments will be used.
 
 ## Lifetimes
+Singularity also supports lifetimes:
+```cs
+config.For<ITestService10>().Inject<TestService10>().With(Lifetime.PerCall);
+```
+And
+```cs
+config.For<ITestService10>().Inject<TestService10>().With(Lifetime.PerContainer);
+```
+
+The Lifetime.PerCall is the default setting which will give a new instance everytime you request a certain type. The Lifetime.PerContainer will always return the same instance.

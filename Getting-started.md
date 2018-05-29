@@ -1,4 +1,4 @@
-# Configuring Dependencies
+## Configuring Dependencies
 Setting up the container is straightforward and easy:
 ```cs
 var config = new BindingConfig();
@@ -41,4 +41,4 @@ config.For<ITestService11>().Inject((ITestService10 testService10) => new TestSe
 ```
 In this case the expression arguments will be used.
 
-# Lifetimes
+## Lifetimes

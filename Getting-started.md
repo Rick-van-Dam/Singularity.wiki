@@ -28,7 +28,7 @@ public class TestService11 : ITestService11
 }
 ```
 
-When you request a `ITestService11` instance it will automatically inject a `ITestService10` instance:
+When you request a `ITestService11` instance it will automatically inject a instance of type `ITestService10` which in this case will be a `TestService10` instance into the `TestService11` instance:
 ```cs
 var value = container.GetInstance<ITestService11>();
 ```

@@ -1,4 +1,4 @@
-## Configuring Dependencies
+## Simple Dependencies
 Setting up the container is straightforward and easy:
 ```cs
 var config = new BindingConfig();
@@ -12,7 +12,8 @@ You can then request a instance by calling GetInstance:
 var value = container.GetInstance<ITestService10>();
 ```
 
-Not very exciting yet right? Lets say we have a slightly different config:
+## Complex Dependencies
+That wasnt that exciting right? All it did was calling the constructor to return a new instance. Lets say we have a slightly different config:
 ```cs
 config.For<ITestService10>().Inject<TestService10>();
 config.For<ITestService11>().Inject<TestService11>();
@@ -29,7 +30,7 @@ public class TestService11 : ITestService11
 }
 ```
 
-When you request a `ITestService11` instance it will automatically inject a instance of type `ITestService10` which in this case will be a `TestService10` instance into the `TestService11` instance:
+Now the container cannot simply call the constructor as the constructor needs another dependency. However its smart enough to understand that it has to use a new `TestService10` instance as parameter since we configured that it should inject such a instance whenever a `ITestService10` is needed. So the following will work:
 ```cs
 var value = container.GetInstance<ITestService11>();
 ```

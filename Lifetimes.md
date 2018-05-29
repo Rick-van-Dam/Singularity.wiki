@@ -16,3 +16,4 @@ Sometimes you want to clean up resources when the lifetime of a instance ends. C
 config.For<ITestService10>().Inject<TestService10>().OnDeath(instance => instance.Dispose());
 ```
 
+Lifetimes end when the container that created the instance is disposed.

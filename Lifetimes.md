@@ -1,1 +1,18 @@
-wip
+## Lifetimes
+Singularity supports lifetimes with the `With` method:
+```cs
+config.For<ITestService10>().Inject<TestService10>().With(Lifetime.PerCall);
+```
+And
+```cs
+config.For<ITestService10>().Inject<TestService10>().With(Lifetime.PerContainer);
+```
+
+The `Lifetime.PerCall` is the default setting which will give a new instance everytime you request a certain type. The `Lifetime.PerContainer` will always return the same instance.
+
+## End of life cleanup
+Sometimes you want to clean up resources when the lifetime of a instance ends. Common scenarios would be a IDisposable instance. This can be done with the `OnDeath` method:
+```cs
+config.For<ITestService10>().Inject<TestService10>().OnDeath(instance => instance.Dispose());
+```
+

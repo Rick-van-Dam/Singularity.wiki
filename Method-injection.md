@@ -1,4 +1,4 @@
-Singularity supports method injection through the `MethodInject` method:
+While not recommended sometimes you cannot get away with using just constructor injection and you have to use a different way to inject your dependencies. Because of this Singularity supports method injection through the `MethodInject` method:
 ```cs
 var config = new BindingConfig();
 config.For<ITestService10>().Inject<TestService10>();

@@ -33,8 +33,9 @@ When you request a `ITestService11` instance it will automatically inject a inst
 var value = container.GetInstance<ITestService11>();
 ```
 
-How does this work? Singularity uses the constructor arguments types to determine what to inject. This also applies to dependencies configured with expressions:
+How does this work? If there is only 1 constructor then Singularity will use that constructor's arguments types to determine what to inject. This also applies to dependencies configured with expressions:
 ```cs
 config.For<ITestService10>().Inject<TestService10>();
 config.For<ITestService11>().Inject((ITestService10 testService10) => new TestService11(testService10));
 ```
+In this case the expression arguments will be used.

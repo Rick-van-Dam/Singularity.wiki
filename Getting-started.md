@@ -35,9 +35,9 @@ Now the container cannot simply call the constructor as the constructor needs an
 var value = container.GetInstance<ITestService11>();
 ```
 
-How does this work? If there is only 1 constructor then Singularity will use that constructor's arguments types to determine what to inject. This also applies to dependencies configured with expressions:
+If there is only 1 constructor then Singularity will use that constructor's arguments types to determine what to inject. If there are more than 1 constructors then you need to use expressions to explicitly state what constructor you want:
 ```cs
 config.For<ITestService10>().Inject<TestService10>();
 config.For<ITestService11>().Inject((ITestService10 testService10) => new TestService11(testService10));
 ```
-In this case the expression arguments will be used.
+In this case the expression arguments will be used to figure out what the needed dependencies are.

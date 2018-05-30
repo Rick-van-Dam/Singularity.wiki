@@ -11,6 +11,7 @@ You can then request a instance by calling `GetInstance`:
 ```cs
 var value = container.GetInstance<ITestService10>();
 ```
+In this case a `TestService10` instance will be returned.
 
 ## Complex Dependencies
 That wasnt that exciting right? All it did was calling the constructor to return a new instance. Lets say we have a slightly different config:

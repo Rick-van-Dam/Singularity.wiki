@@ -1,1 +1,1 @@
-WIP
+This article will explain how to use modules to configure dependencies in duality

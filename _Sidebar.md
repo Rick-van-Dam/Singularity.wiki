@@ -8,4 +8,4 @@
 - [Modules](https://github.com/Barsonax/Singularity/wiki/Modules)
 
 ### Duality
-- [Module components](https://github.com/Barsonax/Singularity/wiki/Module-components)
+- [Using Singularity in Duality](https://github.com/Barsonax/Singularity/wiki/Using-Singularity-in-Duality)

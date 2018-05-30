@@ -5,10 +5,10 @@ When the entering a new scene `Singularity.Duality` will search the entire scene
 ```cs
 public class GameDependenciesComponent : Component, IModule
 {
-	public void Register(BindingConfig bindingConfig)
+	public void Register(BindingConfig config)
 	{
-		bindingConfig.For<IPathfinder>().Inject<Pathfinder>();
-		bindingConfig.For<IGameManager>().Inject(() => GameObj.ParentScene.FindComponent<GameManagerComponent>(true)).With(Lifetime.PerContainer);
+		config.For<IPathfinder>().Inject<Pathfinder>();
+		config.For<IGameManager>().Inject(() => GameObj.ParentScene.FindComponent<GameManagerComponent>(true)).With(Lifetime.PerContainer);
 	}
 }
 ```

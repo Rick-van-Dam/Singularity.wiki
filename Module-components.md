@@ -1,1 +1,1 @@
-This article will explain how to use modules to configure dependencies in duality
+When using `Singularity.Duality` the framework already creates a container for you. You only have to configure the dependencies. This can be done through the `IModule` interface.

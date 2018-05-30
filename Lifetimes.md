@@ -16,4 +16,4 @@ Contrary to some other ioc containers Singularity will not cleanup resources aut
 config.For<ITestService10>().Inject<TestService10>().OnDeath(instance => instance.Dispose());
 ```
 
-Lifetimes end when the container that created the instance is disposed.
+Lifetimes end when the container that created the instance is disposed. Its important to note that for dependencies configured with `Lifetime.PerContainer` this instance is created when you configure the container not when you request a instance.

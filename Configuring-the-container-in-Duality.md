@@ -15,7 +15,7 @@ public class GameDependenciesComponent : Component, IModule
 Since this is just a example we used a very generic name but in a real application I do suggest to use a less generic name than `GameDependenciesComponent`.
 
 ## How are dependencies injected?
-Ok you now know how to configure your dependencies but how do you actually get them in the components? Duality already creates the components so unfortunately we cannot use constructor injection here. Instead we have to resort to method injection so all you need is a component with a method thats marked with the `[Inject]` attribute:
+Ok you now know how to configure your dependencies but how do you actually get them in the components? Duality already creates the components so unfortunately we cannot use constructor injection here. Instead we have to resort to method injection. In order to use method you need is a component with a method thats marked with the `[Inject]` attribute:
 
 ```cs
 public class ExampleComponent : Component
@@ -31,5 +31,7 @@ public class ExampleComponent : Component
 	}
 }
 ```
+
+More info about method injection can be found in this [article](https://github.com/Barsonax/Singularity/wiki/Method-injection)
 
 `Singularity.Duality` with then call those methods whenever a component is activated.

@@ -32,6 +32,6 @@ public class ExampleComponent : Component
 }
 ```
 
-More info about method injection can be found in this [article](https://github.com/Barsonax/Singularity/wiki/Method-injection)
-
 `Singularity.Duality` with then call those methods whenever a component is activated.
+
+More info about method injection can be found in this [article](https://github.com/Barsonax/Singularity/wiki/Method-injection).

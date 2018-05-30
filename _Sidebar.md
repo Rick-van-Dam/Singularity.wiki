@@ -4,3 +4,4 @@
 
 ## Advanced
 - [Method injection](https://github.com/Barsonax/Singularity/wiki/Method-injection)
+- [Modules](https://github.com/Barsonax/Singularity/wiki/Modules)

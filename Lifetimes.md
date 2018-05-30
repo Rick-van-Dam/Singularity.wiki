@@ -8,7 +8,7 @@ And
 config.For<ITestService10>().Inject<TestService10>().With(Lifetime.PerContainer);
 ```
 
-The `Lifetime.PerCall` is the default setting which will give a new instance everytime you request a certain type. The `Lifetime.PerContainer` will always return the same instance.
+The `Lifetime.PerCall` is the default setting which will give a new instance everytime you request a certain type. The `Lifetime.PerContainer` will always return the same instance. Also using `Lifetime.PerContainer` means that Singularity will create a instance before you even requested one.
 
 ## End of life cleanup
 Contrary to some other ioc containers Singularity will not cleanup resources automagically for you. You can however use the `OnDeath` method to execute code such as calling `Dispose` when the lifetime ends:

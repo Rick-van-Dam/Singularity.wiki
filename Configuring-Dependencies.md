@@ -42,3 +42,6 @@ config.For<ITestService10>().Inject<TestService10>();
 config.For<ITestService11>().Inject((ITestService10 testService10) => new TestService11(testService10));
 ```
 In this case the expression arguments will be used to figure out what the needed dependencies are.
+
+## Where to go to from here?
+I suggest you to read the article about lifetimes [here](https://github.com/Barsonax/Singularity/wiki/Lifetimes)

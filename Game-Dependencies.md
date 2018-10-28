@@ -5,7 +5,7 @@ When the starting a game `Singularity.Duality` will search for resources of type
 * `NameSpace`, this is the namespace where the module resides in
 * `Name`, this is the name of the module class
 
-If everything was typed in correctly then the `Type` property will be filled. If `Singularity.Duality` was not able to instantiate the module it will log a warning explaining why.
+If everything was typed in correctly then the `Type` property will be filled in. Also if `Singularity.Duality` was not able to instantiate the module when the game starts it will log a warning explaining why.
 
 A example of a game dependency module can be found below:
 ```cs

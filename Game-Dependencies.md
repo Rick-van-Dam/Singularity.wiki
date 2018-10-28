@@ -6,3 +6,14 @@ When the starting a game `Singularity.Duality` will search for resources of type
 * `Name`, this is the name of the module class
 
 If everything was typed in correctly then the `Type` property will be filled. If `Singularity.Duality` was not able to instantiate the module it will log a warning explaining why.
+
+A example of a game dependency module can be found below:
+```cs
+public class GameDependencies : IModule
+{
+	public void Register(BindingConfig config)
+	{
+		config.For<IPathfinder>().Inject<Pathfinder>();
+	}
+}
+```

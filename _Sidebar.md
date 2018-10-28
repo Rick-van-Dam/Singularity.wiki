@@ -9,5 +9,5 @@
 
 ### Duality
 - [Using Singularity in Duality](https://github.com/Barsonax/Singularity/wiki/Using-Singularity-in-Duality)
-- [Game Dependencies](https://github.com/Barsonax/Singularity/wiki/Game-scoped-Dependencies)
+- [Game Dependencies](https://github.com/Barsonax/Singularity/wiki/Game-Dependencies)
 - [Scene Dependencies](https://github.com/Barsonax/Singularity/wiki/Scene-Dependencies)

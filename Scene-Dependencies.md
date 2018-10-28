@@ -1,4 +1,4 @@
-When the entering a new scene `Singularity.Duality` will search the entire scene for any components implementing `IModule`. It will then call `Register` on all those components in order to setup the dependencies. A example component that implements `IModule` can be found below:
+When the entering a new scene `Singularity.Duality` will search the entire scene for any components implementing `IModule`. It will then call `Register` on all those components in order to get the dependencies. A example component that implements `IModule` can be found below:
 ```cs
 public class SceneDependenciesComponent : Component, IModule
 {
@@ -8,4 +8,5 @@ public class SceneDependenciesComponent : Component, IModule
 	}
 }
 ```
-Since this is just a example we used a very generic name but in a real application I do suggest to use a less generic name than `SceneDependenciesComponent`.
+
+It will then create a [Nested container](https://github.com/Barsonax/Singularity/wiki/Nested-containers) with the registered scene dependencies. This means any dependencies that are defined as [Game Dependencies](https://github.com/Barsonax/Singularity/wiki/Game-Dependencies)

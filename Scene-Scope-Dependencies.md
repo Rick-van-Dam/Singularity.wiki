@@ -9,4 +9,4 @@ public class SceneDependenciesComponent : Component, IModule
 }
 ```
 
-It will then create a [Nested container](https://github.com/Barsonax/Singularity/wiki/Nested-containers) with the registered scene dependencies. This means any dependencies that are defined as [Game Dependencies](https://github.com/Barsonax/Singularity/wiki/Game-Dependencies) will also be available.
+It will then create a [Nested container](https://github.com/Barsonax/Singularity/wiki/Nested-containers) with the registered scene dependencies. This means any dependencies that are defined as [Game Scope Dependencies](https://github.com/Barsonax/Singularity/wiki/Game-Scope-Dependencies) will also be available.

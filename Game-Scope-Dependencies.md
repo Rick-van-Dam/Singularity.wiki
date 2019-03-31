@@ -9,7 +9,7 @@ If everything was typed in correctly then the `Type` property will be filled in.
 
 A example of a game dependency module can be found below:
 ```cs
-public class GameDependencies : Component, IModule
+public class GameDependencies : IModule
 {
 	public void Register(BindingConfig config)
 	{

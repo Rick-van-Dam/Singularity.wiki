@@ -1,19 +1,19 @@
 ## Lifetimes
 Singularity supports lifetimes with the `With` method:
 ```cs
-config.For<ITestService10>().Inject<TestService10>().With(Lifetime.PerCall);
+config.Register<ITestService10, TestService10>().With(CreationMode.Transient);
 ```
 And
 ```cs
-config.For<ITestService10>().Inject<TestService10>().With(Lifetime.PerContainer);
+config.Register<ITestService10, TestService10>().With(CreationMode.Singleton);
 ```
 
-The `Lifetime.PerCall` is the default setting which will give a new instance everytime you request a certain type. The `Lifetime.PerContainer` will always return the same instance. Also using `Lifetime.PerContainer` means that Singularity will create a instance before you even requested one.
+The `CreationMode.Transient` is the default setting which will give a new instance everytime you request a certain type. The `CreationMode.Singleton` will always return the same instance. This instance is created the first time its requested.
 
 ## End of life cleanup
-Contrary to some other ioc containers Singularity will not cleanup resources automagically for you. You can however use the `OnDeath` method to execute code such as calling `Dispose` when the lifetime ends:
+Contrary to some other ioc containers Singularity will not cleanup resources automagically for you. You can however use the `OnDeath` method to execute code such as calling `Dispose` when the scope ends:
 ```cs
-config.For<ITestService10>().Inject<TestService10>().OnDeath(instance => instance.Dispose());
+config.Register<ITestService10, TestService10>().OnDeath(instance => instance.Dispose());
 ```
 
-Lifetimes end when the container that created the instance is disposed. Its important to note that for dependencies configured with `Lifetime.PerContainer` this instance is created when you configure the container not when you request a instance.
+A Scope ends when the container is disposed. This means it will execute the OnDeath actions on all created instances.
